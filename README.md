@@ -25,15 +25,19 @@ is not code-signed. Click **More info**, then **Run anyway**.
 1. Open AutoBOM.exe.
 2. Drop the bus section BOMs (such as `1234-01101-I.csv`) into the left list
    and the indented lists (such as `IL-1234-011.csv`) into the right one.
-   **Add files...** works too, and dropping a folder adds every CSV in it.
+   **Add files...** works too. Dropping a folder on a list adds every CSV in
+   it to that list, so keep the two kinds apart.
 3. Press the **Process** button.
 4. If the files do not agree with each other, a **REVIEW REQUIRED** window says
    why. Nothing is written until you add the missing files or choose to
    continue.
-5. Pick where to save. The workbook is named `<job> BOM Quantities.xlsx`.
+5. Pick where to save. The suggested name is `<job> BOM Quantities.xlsx` when
+   every BOM is of one job.
 
-Read the log at the bottom after each run. It lists every row that was
-skipped, and every row whose sheet size was missing and had to be assumed.
+Read the log at the bottom after each run. It lists the sheet aluminum rows
+that could not be read, the ones left out on purpose, and the ones whose sheet
+size was missing and had to be assumed. Rows that are not sheet aluminum are
+left out without a line.
 
 ## Updates
 
@@ -43,11 +47,6 @@ matches and it passes its own self-test; otherwise the program you have is
 kept. The **Help** menu checks at any time, and **Help > About AutoBOM** shows
 the version and build.
 
-## If something goes wrong
-
-`AutoBOM.exe --selftest` runs a made-up job carried inside the program and
-checks the workbook it makes.
-
 ## Third-party software
 
 AutoBOM.exe carries the open-source software below. The licence texts are in
@@ -56,7 +55,10 @@ the [licenses](licenses) folder.
 - [Qt for Python (PySide6)](https://doc.qt.io/qtforpython/) and the Qt
   libraries, under the GNU Lesser General Public License v3 (LGPL-3.0). Their
   source is at <https://code.qt.io>.
-- [Python](https://www.python.org) 3.11 (PSF licence, `Python.txt`).
+- [Python](https://www.python.org) 3.11 (PSF licence, `Python.txt`), with the
+  libraries its Windows build carries (OpenSSL, libffi, bzip2, zlib and
+  others), each under its own licence, listed at
+  <https://docs.python.org/3.11/license.html>.
 - [openpyxl](https://openpyxl.readthedocs.io) (`openpyxl.txt`) and
   [et_xmlfile](https://foss.heptapod.net/openpyxl/et_xmlfile)
   (`et_xmlfile.txt`), under the MIT licence.
