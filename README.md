@@ -1,0 +1,62 @@
+# AutoBOM
+
+AutoBOM turns the BOM exports of a job into one Excel cut list. It picks out
+the sheet aluminum, multiplies out the quantities, groups the parts by
+thickness and by whether they fit the machine, and writes a sorted workbook.
+The same files in always give the same workbook out.
+
+This page holds the download and how to use it. Nothing else is published
+here.
+
+## Download
+
+**[AutoBOM.exe](https://github.com/burntbysam/AutoBOM-releases/releases/download/windows-latest-build/AutoBOM.exe)**
+(Windows, one file). The [release page](https://github.com/burntbysam/AutoBOM-releases/releases/tag/windows-latest-build)
+lists its version, size and SHA-256.
+
+There is nothing to install and no admin rights are needed. Put the file
+anywhere and run it.
+
+The first time, Windows shows "Windows protected your PC", because the file
+is not code-signed. Click **More info**, then **Run anyway**.
+
+## Making a workbook
+
+1. Open AutoBOM.exe.
+2. Drop the bus section BOMs (such as `1234-01101-I.csv`) into the left list
+   and the indented lists (such as `IL-1234-011.csv`) into the right one.
+   **Add files...** works too, and dropping a folder adds every CSV in it.
+3. Press the **Process** button.
+4. If the files do not agree with each other, a **REVIEW REQUIRED** window says
+   why. Nothing is written until you add the missing files or choose to
+   continue.
+5. Pick where to save. The workbook is named `<job> BOM Quantities.xlsx`.
+
+Read the log at the bottom after each run. It lists every row that was
+skipped, and every row whose sheet size was missing and had to be assumed.
+
+## Updates
+
+When AutoBOM starts it checks this page for a newer version and offers
+**Update now**. A download replaces the program only after its checksum
+matches and it passes its own self-test; otherwise the program you have is
+kept. The **Help** menu checks at any time, and **Help > About AutoBOM** shows
+the version and build.
+
+## If something goes wrong
+
+`AutoBOM.exe --selftest` runs a made-up job carried inside the program and
+checks the workbook it makes.
+
+## Third-party software
+
+AutoBOM.exe carries the open-source software below. The licence texts are in
+the [licenses](licenses) folder.
+
+- [Qt for Python (PySide6)](https://doc.qt.io/qtforpython/) and the Qt
+  libraries, under the GNU Lesser General Public License v3 (LGPL-3.0). Their
+  source is at <https://code.qt.io>.
+- [Python](https://www.python.org) 3.11 (PSF licence, `Python.txt`).
+- [openpyxl](https://openpyxl.readthedocs.io) (`openpyxl.txt`) and
+  [et_xmlfile](https://foss.heptapod.net/openpyxl/et_xmlfile)
+  (`et_xmlfile.txt`), under the MIT licence.
