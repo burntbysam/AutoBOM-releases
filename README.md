@@ -41,6 +41,23 @@ that could not be read, the ones left out on purpose, and the ones whose sheet
 size was missing and had to be assumed. Rows that are not sheet aluminum are
 left out without a line.
 
+The log also names two things to check:
+
+- **200-series parts** (such as `1234-200-I`) are not counted: not in the
+  workbook, not on a list. Ground bars are not punched, and sheet ones, such as
+  bellows collars and straps, are made with AutoFlat. The log gives the quantity
+  and description of each, so you can see that no sheet one was missed.
+- **Another thickness.** 300-series and JB parts are counted as 1/8". When the
+  indented list names another thickness for one, the log says so. Check the
+  drawing.
+
+### The same file twice
+
+A BOM or an indented list with the same name as one already loaded does not
+count double. If the contents are the same, the second one is not added and the
+log says so. If they differ, AutoBOM shows both folders and asks which one is
+right. Indented lists with different names all count.
+
 ## AutoNest lists
 
 Every run also saves one parts list per thickness, such as `1234 0.125.csv`
